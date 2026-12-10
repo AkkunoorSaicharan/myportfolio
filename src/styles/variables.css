@@ -1,0 +1,33 @@
+:root {
+  /* Core Editorial Palette */
+  --bg-primary: #f5f3ee;
+  --bg-surface: #ece9e2;
+  --bg-dark: #171717;
+  --bg-dark-elevated: #212121;
+
+  --text-primary: #171717;
+  --text-secondary: #777777;
+  --text-on-dark: #f5f3ee;
+  --text-on-dark-muted: #9e9b95;
+
+  --accent: #ff5a1f;
+  --accent-hover: #e54910;
+  --accent-soft: rgba(255, 90, 31, 0.12);
+
+  --border-light: rgba(23, 23, 23, 0.12);
+  --border-strong: rgba(23, 23, 23, 0.25);
+  --border-dark: rgba(245, 243, 238, 0.14);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 9vw, 8.5rem);
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

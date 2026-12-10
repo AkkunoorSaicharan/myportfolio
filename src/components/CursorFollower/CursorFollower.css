@@ -1,0 +1,40 @@
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9990;
+  transform: translate3d(-50%, -50%, 0);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-follower__ring {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 90, 31, 0.55);
+  border-radius: 50%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.cursor-follower__dot {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-follower.is-interactive .cursor-follower__ring {
+  transform: scale(1.45);
+  border-color: var(--accent);
+}
+
+.cursor-follower.is-interactive .cursor-follower__dot {
+  transform: scale(0.5);
+}

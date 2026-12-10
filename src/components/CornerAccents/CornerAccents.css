@@ -1,0 +1,147 @@
+.corner-accents {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.corner-mark {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.corner-mark--tl {
+  top: 1.15rem;
+  left: clamp(0.85rem, 2.5vw, 1.75rem);
+}
+
+.corner-mark--tr {
+  top: 1.15rem;
+  right: clamp(0.85rem, 2.5vw, 1.75rem);
+}
+
+.corner-mark--bl {
+  bottom: 1.15rem;
+  left: clamp(0.85rem, 2.5vw, 1.75rem);
+}
+
+.corner-mark--br {
+  bottom: 1.15rem;
+  right: clamp(0.85rem, 2.5vw, 1.75rem);
+}
+
+.corner-mark__bracket {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border-color: rgba(23, 23, 23, 0.28);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-accents--dark .corner-mark__bracket {
+  border-color: rgba(245, 243, 238, 0.28);
+}
+
+.corner-mark__bracket--tl {
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner-mark__bracket--tr {
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.corner-mark__bracket--bl {
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner-mark__bracket--br {
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.corner-mark__cross {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+}
+
+.corner-mark__cross::before,
+.corner-mark__cross::after {
+  content: '';
+  position: absolute;
+  background-color: var(--accent);
+}
+
+.corner-mark__cross::before {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.corner-mark__cross::after {
+  top: 0;
+  left: 4px;
+  width: 1px;
+  height: 9px;
+}
+
+.corner-mark__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  display: inline-block;
+}
+
+.corner-mark__tick {
+  width: 16px;
+  height: 1px;
+  background-color: rgba(23, 23, 23, 0.28);
+  transform-origin: right center;
+  display: inline-block;
+}
+
+.corner-accents--dark .corner-mark__tick {
+  background-color: rgba(245, 243, 238, 0.28);
+}
+
+.corner-mark__diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent);
+  display: inline-block;
+}
+
+.corner-mark__bar {
+  width: 14px;
+  height: 1.5px;
+  background-color: var(--accent);
+  display: inline-block;
+}
+
+.corner-mark__code {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: rgba(23, 23, 23, 0.4);
+  user-select: none;
+}
+
+.corner-accents--dark .corner-mark__code {
+  color: rgba(245, 243, 238, 0.42);
+}
+
+@media (max-width: 640px) {
+  .corner-mark__code,
+  .corner-mark__tick {
+    display: none;
+  }
+}

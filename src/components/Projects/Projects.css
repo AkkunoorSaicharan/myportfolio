@@ -1,0 +1,548 @@
+.project-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.25rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.project-showcase__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.project-showcase__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-showcase__num {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.project-showcase__tag {
+  color: var(--text-on-dark-muted);
+  padding-left: 1rem;
+  border-left: 1px solid var(--border-dark);
+}
+
+.project-showcase__title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  color: var(--text-on-dark);
+  line-height: 1.05;
+}
+
+.project-showcase__subtitle {
+  font-size: 1.05rem;
+  color: var(--text-on-dark-muted);
+}
+
+.project-showcase__highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-block: 0.4rem;
+}
+
+.project-showcase__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  color: rgba(245, 243, 238, 0.88);
+  line-height: 1.55;
+}
+
+.project-showcase__check {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.project-showcase__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tech-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.78rem;
+  border: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
+  background-color: var(--bg-dark-elevated);
+}
+
+.project-showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* Browser Mockup */
+.project-showcase__preview {
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.browser-mockup {
+  background-color: #f5f3ee;
+  color: #171717;
+  border: 1px solid rgba(245, 243, 238, 0.22);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.browser-mockup__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #e9e5dc;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.browser-mockup__dots {
+  display: flex;
+  gap: 0.38rem;
+}
+
+.browser-mockup__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: rgba(23, 23, 23, 0.25);
+}
+
+.browser-mockup__dots span:first-child {
+  background-color: var(--accent);
+}
+
+.browser-mockup__address {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.7rem;
+  background-color: #f5f3ee;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  font-size: 0.72rem;
+  color: #555555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.browser-mockup__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #171717;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.browser-mockup__reset:hover {
+  background-color: #171717;
+  color: #f5f3ee;
+}
+
+/* Tracker App UI Inside Mockup */
+.tracker-app {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.tracker-app__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.tracker-stat {
+  padding: 0.85rem;
+  background-color: #ece8df;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tracker-stat--balance {
+  background-color: #171717;
+  color: #f5f3ee;
+}
+
+.tracker-stat__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #777777;
+}
+
+.tracker-stat--balance .tracker-stat__label {
+  color: #a6a29a;
+}
+
+.tracker-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+}
+
+.tracker-stat__value--income {
+  color: #157a47;
+}
+
+.tracker-stat__value--expense {
+  color: #d63a14;
+}
+
+.tracker-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tracker-form__inputs {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr auto auto;
+  gap: 0.5rem;
+}
+
+.tracker-form__input {
+  min-width: 0;
+  height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  background-color: #ffffff;
+  color: #171717;
+  font-size: 0.85rem;
+}
+
+.tracker-form__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tracker-form__type {
+  display: flex;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  background-color: #ffffff;
+}
+
+.tracker-type-btn {
+  padding: 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #555555;
+  transition: all 0.18s ease;
+}
+
+.tracker-type-btn.is-active {
+  background-color: #171717;
+  color: #f5f3ee;
+}
+
+.tracker-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.95rem;
+  height: 40px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.tracker-form__submit:hover {
+  background-color: var(--accent-hover);
+}
+
+.tracker-form__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #c9320e;
+  font-weight: 500;
+}
+
+.tracker-history {
+  border-top: 1px solid rgba(23, 23, 23, 0.12);
+  padding-top: 0.85rem;
+}
+
+.tracker-history__header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777777;
+  margin-bottom: 0.65rem;
+}
+
+.tracker-history__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.browser-mockup--expanded .tracker-history__list {
+  max-height: 280px;
+}
+
+.tracker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-left-width: 3px;
+}
+
+.tracker-item--income {
+  border-left-color: #157a47;
+}
+
+.tracker-item--expense {
+  border-left-color: var(--accent);
+}
+
+.tracker-item__info {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.tracker-item__badge {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.42rem;
+  background-color: #f0ede6;
+  color: #555555;
+  flex-shrink: 0;
+}
+
+.tracker-item__title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #171717;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tracker-item__right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.tracker-item__amount {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.tracker-item--income .tracker-item__amount {
+  color: #157a47;
+}
+
+.tracker-item--expense .tracker-item__amount {
+  color: #d63a14;
+}
+
+.tracker-item__delete {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.tracker-item__delete:hover {
+  color: #d63a14;
+  background-color: rgba(214, 58, 20, 0.08);
+}
+
+.tracker-history__empty {
+  padding: 1.1rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #777777;
+  border: 1px dashed rgba(23, 23, 23, 0.2);
+}
+
+/* Modal */
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.project-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(245, 243, 238, 0.2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.project-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.project-modal__kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.project-modal__title {
+  font-size: 1.5rem;
+  color: var(--text-on-dark);
+}
+
+.project-modal__close {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
+}
+
+.project-modal__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.project-modal__desc {
+  font-size: 0.92rem;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 1.1rem;
+}
+
+.project-modal__source {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.project-modal__notice {
+  padding: 1rem 1.15rem;
+  border-left: 2px solid var(--accent);
+  background-color: var(--bg-dark-elevated);
+}
+
+.project-modal__notice strong {
+  display: block;
+  font-family: var(--font-display);
+  margin-bottom: 0.35rem;
+}
+
+.project-modal__notice p {
+  font-size: 0.9rem;
+  color: var(--text-on-dark-muted);
+}
+
+.project-modal__arch h5 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-modal__arch ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.project-modal__arch li {
+  font-size: 0.9rem;
+  color: rgba(245, 243, 238, 0.86);
+  line-height: 1.55;
+}
+
+.project-modal__footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 1020px) {
+  .project-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tracker-app__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .tracker-form__inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .tracker-type-btn {
+    flex: 1;
+    height: 38px;
+  }
+}

@@ -1,0 +1,106 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.about__lead-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.about__statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.about__callout {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.about__callout-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about__callout-text {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.about__facts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.about__facts-table {
+  border-top: 1px solid var(--border-strong);
+}
+
+.about__fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about__fact-key {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.about__fact-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.about__connect-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.about__connect-link:hover {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+}
