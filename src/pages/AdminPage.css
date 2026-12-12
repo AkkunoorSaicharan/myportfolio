@@ -68,11 +68,6 @@
   margin-top: 0.35rem;
 }
 
-.admin-login__hint {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
 .admin-alert {
   display: flex;
   gap: 0.75rem;

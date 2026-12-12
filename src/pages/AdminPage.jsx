@@ -45,7 +45,7 @@ export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
 
   // Login state
-  const [loginEmail, setLoginEmail] = useState('akkunoorsaicharan123@gmail.com');
+  const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
@@ -310,8 +310,10 @@ export default function AdminPage() {
                 id="admin-email"
                 type="email"
                 required
+                autoComplete="off"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
+                placeholder="Enter admin email"
               />
             </div>
 
@@ -337,11 +339,6 @@ export default function AdminPage() {
             <button type="submit" className="btn btn--accent admin-login__btn" disabled={loggingIn}>
               {loggingIn ? 'Signing in...' : 'Sign In to Admin Panel'}
             </button>
-
-            <p className="admin-login__hint">
-              Default credentials come from <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>{' '}
-              in <code>.env</code>.
-            </p>
           </form>
         </div>
       </div>
