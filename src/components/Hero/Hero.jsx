@@ -1,13 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, Download, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import { downloadResumePdf } from '../../utils/generateResumePdf';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import portraitImg from '../../assets/saicharan-portrait.jpg';
 import './Hero.css';
 
 export default function Hero() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
 
   const containerVariants = {
@@ -58,24 +59,24 @@ export default function Hero() {
                   animate={shouldReduceMotion ? undefined : { opacity: [0.4, 1, 0.4] }}
                   transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                 />
-                {PORTFOLIO_DATA.status}
+                {portfolio.status}
               </span>
 
               <span className="hero__location">
                 <MapPin size={14} aria-hidden="true" />
-                <span>{PORTFOLIO_DATA.location}</span>
+                <span>{portfolio.location}</span>
               </span>
             </motion.div>
 
             <motion.h1 className="hero__heading" variants={itemVariants}>
-              <span className="hero__heading-line">{PORTFOLIO_DATA.hero.headingLine1}</span>
+              <span className="hero__heading-line">{portfolio.hero.headingLine1}</span>
               <span className="hero__heading-line hero__heading-line--accent">
-                I build <span className="hero__highlight">digital experiences</span> for the web.
+                {portfolio.hero.headingLine2}
               </span>
             </motion.h1>
 
             <motion.p className="hero__supporting" variants={itemVariants}>
-              {PORTFOLIO_DATA.hero.supportingText}
+              {portfolio.hero.supportingText}
             </motion.p>
 
             <motion.div className="hero__cta-group" variants={itemVariants}>
@@ -93,7 +94,7 @@ export default function Hero() {
               <motion.button
                 type="button"
                 className="btn btn--primary"
-                onClick={downloadResumePdf}
+                onClick={() => downloadResumePdf(portfolio)}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >

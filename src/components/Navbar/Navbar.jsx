@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import { downloadResumePdf } from '../../utils/generateResumePdf';
 import './Navbar.css';
 
@@ -15,6 +15,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar() {
+  const { portfolio } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -80,7 +81,7 @@ export default function Navbar() {
           onClick={(e) => handleNavClick(e, 'home')}
           aria-label="Saicharan Portfolio Home"
         >
-          {PORTFOLIO_DATA.brand.slice(0, -1)}
+          {portfolio.brand.slice(0, -1)}
           <span className="navbar__logo-dot">.</span>
         </a>
 
@@ -111,7 +112,7 @@ export default function Navbar() {
           <motion.button
             type="button"
             className="btn btn--primary navbar__resume-btn"
-            onClick={downloadResumePdf}
+            onClick={() => downloadResumePdf(portfolio)}
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
           >
@@ -167,7 +168,7 @@ export default function Navbar() {
                 type="button"
                 className="btn btn--accent navbar__mobile-resume"
                 onClick={() => {
-                  downloadResumePdf();
+                  downloadResumePdf(portfolio);
                   setMenuOpen(false);
                 }}
               >

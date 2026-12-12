@@ -29,7 +29,9 @@ function wrapText(text, maxChars) {
   return lines;
 }
 
-export function downloadResumePdf() {
+export function downloadResumePdf(sourceData = PORTFOLIO_DATA) {
+  const data = sourceData?.fullName ? sourceData : PORTFOLIO_DATA;
+  const primaryProject = data.projects?.[0] || data.featuredProject || PORTFOLIO_DATA.featuredProject;
   const ops = [];
   const left = 52;
   const right = 560;
@@ -52,12 +54,12 @@ export function downloadResumePdf() {
   };
 
   // Header
-  addText(PORTFOLIO_DATA.fullName.toUpperCase(), left, y, 20, 'F2');
+  addText(data.fullName.toUpperCase(), left, y, 20, 'F2');
   y -= 18;
-  addText(`${PORTFOLIO_DATA.status}  |  ${PORTFOLIO_DATA.location}`, left, y, 10.5, 'F1', '0.42 0.42 0.42');
+  addText(`${data.status}  |  ${data.location}`, left, y, 10.5, 'F1', '0.42 0.42 0.42');
   y -= 15;
   addText(
-    `Email: ${PORTFOLIO_DATA.email}  |  Phone: ${PORTFOLIO_DATA.phone}`,
+    `Email: ${data.email}  |  Phone: ${data.phone}`,
     left,
     y,
     9.5,
@@ -66,7 +68,7 @@ export function downloadResumePdf() {
   );
   y -= 13;
   addText(
-    `LinkedIn: ${PORTFOLIO_DATA.socials.linkedin.handle}  |  GitHub: ${PORTFOLIO_DATA.socials.github.handle}`,
+    `LinkedIn: ${data.socials.linkedin.handle}  |  GitHub: ${data.socials.github.handle}`,
     left,
     y,
     9.5,
@@ -78,27 +80,27 @@ export function downloadResumePdf() {
 
   // Summary
   addSectionHeading('Profile Summary');
-  for (const line of wrapText(PORTFOLIO_DATA.about.summary, 92)) {
+  for (const line of wrapText(data.about.summary, 92)) {
     addText(line, left, y, 10, 'F1');
     y -= 14;
   }
 
   // Technical Skills
   addSectionHeading('Technical Skills');
-  const coreSkillsLine = PORTFOLIO_DATA.skills.coreProficiencies
+  const coreSkillsLine = data.skills.coreProficiencies
     .map((s) => `${s.name} (${s.level})`)
     .join('   |   ');
   addText(coreSkillsLine, left, y, 10, 'F2');
   y -= 15;
-  const toolsLine = PORTFOLIO_DATA.skills.capabilitiesAndTools.map((t) => t.name).join('  •  ');
+  const toolsLine = data.skills.capabilitiesAndTools.map((t) => t.name).join('  •  ');
   addText(`Tools & Capabilities: ${toolsLine}`, left, y, 9.5, 'F1', '0.28 0.28 0.28');
   y -= 8;
 
   // Featured Project
   addSectionHeading('Featured Project');
-  addText(PORTFOLIO_DATA.featuredProject.title, left, y, 11.5, 'F2');
+  addText(primaryProject.title, left, y, 11.5, 'F2');
   addText(
-    PORTFOLIO_DATA.featuredProject.technologies.join(', '),
+    (primaryProject.technologies || []).join(', '),
     left + 280,
     y,
     9.5,
@@ -106,7 +108,7 @@ export function downloadResumePdf() {
     '0.42 0.42 0.42'
   );
   y -= 15;
-  for (const item of PORTFOLIO_DATA.featuredProject.highlights) {
+  for (const item of primaryProject.highlights || []) {
     const wrapped = wrapText(`- ${item}`, 90);
     for (const line of wrapped) {
       addText(line, left + 6, y, 9.5, 'F1');
@@ -116,7 +118,7 @@ export function downloadResumePdf() {
 
   // Education
   addSectionHeading('Education');
-  for (const edu of PORTFOLIO_DATA.education) {
+  for (const edu of data.education) {
     addText(edu.degree, left, y, 10.5, 'F2');
     addText(`${edu.period} | ${edu.score}`, right - 125, y, 9.5, 'F2', '0.35 0.35 0.35');
     y -= 13;
@@ -126,7 +128,7 @@ export function downloadResumePdf() {
 
   // Core Strengths
   addSectionHeading('Core Strengths');
-  for (const strength of PORTFOLIO_DATA.strengths) {
+  for (const strength of data.strengths) {
     addText(`- ${strength.title}`, left + 6, y, 9.5, 'F1');
     y -= 14;
   }

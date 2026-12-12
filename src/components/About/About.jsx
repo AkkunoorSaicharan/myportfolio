@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import './About.css';
 
 export default function About() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
 
   const fadeUp = {
@@ -46,14 +47,11 @@ export default function About() {
             custom={0.08}
             variants={fadeUp}
           >
-            <p className="about__statement">{PORTFOLIO_DATA.about.summary}</p>
+            <p className="about__statement">{portfolio.about.summary}</p>
 
             <div className="about__callout">
               <span className="about__callout-label">Approach</span>
-              <p className="about__callout-text">
-                Writing semantic HTML, structured CSS, and modular React components with careful
-                attention to responsiveness, usability, and edge-case validation.
-              </p>
+              <p className="about__callout-text">{portfolio.about.approach}</p>
             </div>
           </motion.div>
 
@@ -66,7 +64,7 @@ export default function About() {
             variants={fadeUp}
           >
             <div className="about__facts-table">
-              {PORTFOLIO_DATA.about.facts.map((fact, idx) => (
+              {portfolio.about.facts.map((fact, idx) => (
                 <motion.div
                   key={fact.label}
                   className="about__fact-row"

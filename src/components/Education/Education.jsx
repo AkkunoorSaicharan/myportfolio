@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import './Education.css';
 
 export default function Education() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
   const timelineRef = useRef(null);
 
@@ -44,7 +45,7 @@ export default function Education() {
           </div>
 
           <div className="timeline__items">
-            {PORTFOLIO_DATA.education.map((item, idx) => (
+            {portfolio.education.map((item, idx) => (
               <motion.article
                 key={item.degree}
                 className="timeline-item"

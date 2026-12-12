@@ -10,8 +10,9 @@ import {
   AlertCircle,
   X,
   HardDrive,
+  ExternalLink,
 } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import './Projects.css';
 
@@ -255,10 +256,43 @@ function ExpenseTrackerMockup({ isExpanded = false }) {
   );
 }
 
+function GenericProjectBrowserMockup({ project }) {
+  return (
+    <div className="browser-mockup">
+      <div className="browser-mockup__chrome">
+        <div className="browser-mockup__dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="browser-mockup__address">
+          <HardDrive size={12} aria-hidden="true" />
+          <span>{project.liveUrl || `project://${project.title.toLowerCase().replace(/\s+/g, '-')}`}</span>
+        </div>
+        <span className="browser-mockup__badge-pill">PROJECT {project.index}</span>
+      </div>
+
+      <div className="generic-preview">
+        <div className="generic-preview__eyebrow">Editorial Case Preview</div>
+        <h4 className="generic-preview__title">{project.title}</h4>
+        <p className="generic-preview__subtitle">{project.subtitle}</p>
+        <div className="generic-preview__tags">
+          {(project.technologies || []).map((tech) => (
+            <span key={tech} className="generic-preview__tag">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Projects() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
-  const [activeModal, setActiveModal] = useState(null); // 'demo' | 'source' | null
-  const project = PORTFOLIO_DATA.featuredProject;
+  const [activeModal, setActiveModal] = useState(null); // { type: 'demo' | 'source', project }
+  const projects = portfolio.projects || [];
 
   return (
     <section id="projects" className="section section--dark projects">
@@ -279,82 +313,122 @@ export default function Projects() {
           <h2 className="section-title">Selected work built with clarity and purpose.</h2>
         </motion.div>
 
-        <div className="project-showcase">
-          {/* Project Details Column */}
-          <motion.div
-            className="project-showcase__info"
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="project-showcase__meta">
-              <span className="project-showcase__num">PROJECT {project.index}</span>
-              <span className="project-showcase__tag">Interactive Preview Enabled</span>
-            </div>
-
-            <h3 className="project-showcase__title">{project.title}</h3>
-            <p className="project-showcase__subtitle">{project.subtitle}</p>
-
-            <ul className="project-showcase__highlights">
-              {project.highlights.map((point, idx) => (
-                <motion.li
-                  key={idx}
-                  initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: 0.08 + idx * 0.06 }}
-                >
-                  <CheckCircle2 size={16} className="project-showcase__check" aria-hidden="true" />
-                  <span>{point}</span>
-                </motion.li>
-              ))}
-            </ul>
-
-            <div className="project-showcase__tech">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="project-tech-tag">
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="project-showcase__actions">
-              <motion.button
-                type="button"
-                className="btn btn--accent"
-                onClick={() => setActiveModal('demo')}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+        <div className="projects__stack">
+          {projects.map((project, projectIdx) => (
+            <div key={project._id || `${project.title}-${projectIdx}`} className="project-showcase">
+              {/* Project Details Column */}
+              <motion.div
+                className="project-showcase__info"
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Play size={15} aria-hidden="true" />
-                <span>Live Demo</span>
-              </motion.button>
+                <div className="project-showcase__meta">
+                  <span className="project-showcase__num">
+                    PROJECT {project.index || String(projectIdx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="project-showcase__tag">
+                    {project.useInteractiveDemo ? 'Interactive Preview Enabled' : 'Featured Build'}
+                  </span>
+                </div>
 
-              <motion.button
-                type="button"
-                className="btn btn--outline-dark"
-                onClick={() => setActiveModal('source')}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                <h3 className="project-showcase__title">{project.title}</h3>
+                <p className="project-showcase__subtitle">{project.subtitle}</p>
+
+                <ul className="project-showcase__highlights">
+                  {(project.highlights || []).map((point, idx) => (
+                    <motion.li
+                      key={idx}
+                      initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, delay: 0.08 + idx * 0.06 }}
+                    >
+                      <CheckCircle2 size={16} className="project-showcase__check" aria-hidden="true" />
+                      <span>{point}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+
+                <div className="project-showcase__tech">
+                  {(project.technologies || []).map((tech) => (
+                    <span key={tech} className="project-tech-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-showcase__actions">
+                  {project.liveUrl ? (
+                    <motion.a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--accent"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <ExternalLink size={15} aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </motion.a>
+                  ) : project.useInteractiveDemo ? (
+                    <motion.button
+                      type="button"
+                      className="btn btn--accent"
+                      onClick={() => setActiveModal({ type: 'demo', project })}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Play size={15} aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </motion.button>
+                  ) : null}
+
+                  {project.githubUrl ? (
+                    <motion.a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--outline-dark"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Github size={16} aria-hidden="true" />
+                      <span>GitHub</span>
+                    </motion.a>
+                  ) : (
+                    <motion.button
+                      type="button"
+                      className="btn btn--outline-dark"
+                      onClick={() => setActiveModal({ type: 'source', project })}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <Github size={16} aria-hidden="true" />
+                      <span>GitHub</span>
+                    </motion.button>
+                  )}
+                </div>
+              </motion.div>
+
+              {/* Animated Browser Mockup Column */}
+              <motion.div
+                className="project-showcase__preview"
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               >
-                <Github size={16} aria-hidden="true" />
-                <span>GitHub</span>
-              </motion.button>
+                {project.useInteractiveDemo ? (
+                  <ExpenseTrackerMockup />
+                ) : (
+                  <GenericProjectBrowserMockup project={project} />
+                )}
+              </motion.div>
             </div>
-          </motion.div>
-
-          {/* Animated Browser Mockup Column */}
-          <motion.div
-            className="project-showcase__preview"
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-          >
-            <ExpenseTrackerMockup />
-          </motion.div>
+          ))}
         </div>
       </div>
 
@@ -373,9 +447,9 @@ export default function Projects() {
               role="dialog"
               aria-modal="true"
               aria-label={
-                activeModal === 'demo'
-                  ? 'Personal Expense Tracker Live Demo'
-                  : 'Personal Expense Tracker Implementation Overview'
+                activeModal.type === 'demo'
+                  ? `${activeModal.project.title} Live Demo`
+                  : `${activeModal.project.title} Implementation Overview`
               }
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -386,9 +460,11 @@ export default function Projects() {
               <div className="project-modal__header">
                 <div>
                   <span className="project-modal__kicker">
-                    {activeModal === 'demo' ? 'Interactive Live Demo' : 'Repository & Architecture'}
+                    {activeModal.type === 'demo'
+                      ? 'Interactive Live Demo'
+                      : 'Repository & Architecture'}
                   </span>
-                  <h4 className="project-modal__title">{project.title}</h4>
+                  <h4 className="project-modal__title">{activeModal.project.title}</h4>
                 </div>
                 <button
                   type="button"
@@ -400,7 +476,7 @@ export default function Projects() {
                 </button>
               </div>
 
-              {activeModal === 'demo' ? (
+              {activeModal.type === 'demo' ? (
                 <div className="project-modal__body">
                   <p className="project-modal__desc">
                     Try adding or deleting income and expense entries below. Calculations update
@@ -412,55 +488,43 @@ export default function Projects() {
               ) : (
                 <div className="project-modal__body project-modal__source">
                   <div className="project-modal__notice">
-                    <strong>Repository link not provided in resume</strong>
+                    <strong>Repository link not configured</strong>
                     <p>
-                      To avoid fabricating unverified links, no external repository URL has been
-                      invented here. You can explore the interactive tracker directly via Live Demo
-                      or visit GitHub profile{' '}
-                      <code>{PORTFOLIO_DATA.socials.github.handle}</code>.
+                      You can add a GitHub repository URL for this project anytime inside the Admin
+                      Panel, or visit GitHub profile <code>{portfolio.socials.github.handle}</code>.
                     </p>
                   </div>
 
                   <div className="project-modal__arch">
                     <h5>Key Implementation Details</h5>
                     <ul>
-                      <li>
-                        <strong>Input Validation:</strong> Prevents blank descriptions and invalid or
-                        non-positive amounts before adding records.
-                      </li>
-                      <li>
-                        <strong>Automatic Ledger Math:</strong> Derives total income, total
-                        expenses, and remaining balance dynamically from the transaction array.
-                      </li>
-                      <li>
-                        <strong>Browser Local Storage:</strong> Serializes and hydrates
-                        transactions via <code>localStorage.getItem</code> /{' '}
-                        <code>localStorage.setItem</code>.
-                      </li>
-                      <li>
-                        <strong>Responsive Layout:</strong> Adapts cleanly across desktop, tablet,
-                        and mobile viewports.
-                      </li>
+                      {(activeModal.project.highlights || []).map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
                     </ul>
                   </div>
 
                   <div className="project-modal__footer-actions">
-                    <button
-                      type="button"
-                      className="btn btn--accent"
-                      onClick={() => setActiveModal('demo')}
-                    >
-                      <Play size={15} aria-hidden="true" />
-                      <span>Open Interactive Demo</span>
-                    </button>
+                    {activeModal.project.useInteractiveDemo && (
+                      <button
+                        type="button"
+                        className="btn btn--accent"
+                        onClick={() =>
+                          setActiveModal({ type: 'demo', project: activeModal.project })
+                        }
+                      >
+                        <Play size={15} aria-hidden="true" />
+                        <span>Open Interactive Demo</span>
+                      </button>
+                    )}
                     <a
-                      href={PORTFOLIO_DATA.socials.github.url}
+                      href={portfolio.socials.github.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn--outline-dark"
                     >
                       <Github size={16} aria-hidden="true" />
-                      <span>GitHub: {PORTFOLIO_DATA.socials.github.handle}</span>
+                      <span>GitHub: {portfolio.socials.github.handle}</span>
                     </a>
                   </div>
                 </div>

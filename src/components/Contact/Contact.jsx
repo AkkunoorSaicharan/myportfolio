@@ -13,12 +13,13 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
+import { apiRequest } from '../../services/api';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import './Contact.css';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_ACCESS_KEY = '576dbe5b-04b7-46b7-b4c8-5dddfb6ad341';
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '';
 
 const INITIAL_FORM = {
   name: '',
@@ -28,6 +29,7 @@ const INITIAL_FORM = {
 };
 
 export default function Contact() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
@@ -70,7 +72,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
     );
-    return `mailto:${PORTFOLIO_DATA.email}?subject=${subject}&body=${body}`;
+    return `mailto:${portfolio.email}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e) => {
@@ -84,29 +86,57 @@ export default function Contact() {
     setSubmitState('submitting');
     setSubmitResult('');
 
-    try {
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
+    const requests = [
+      apiRequest('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    ];
+
+    if (WEB3FORMS_ACCESS_KEY) {
       const formData = new FormData(e.currentTarget);
       formData.append('access_key', WEB3FORMS_ACCESS_KEY);
       formData.append('from_name', 'Saicharan Portfolio Contact');
+      requests.push(
+        fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+        }).then((r) => r.json())
+      );
+    }
 
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-      });
+    let savedToDb = false;
+    let sentViaWeb3 = false;
 
-      const data = await response.json();
+    const [dbRes, web3Res] = await Promise.allSettled(requests);
 
-      if (data.success) {
-        setSubmitState('success');
-        setSubmitResult('Message sent successfully! Thank you for reaching out.');
-        setForm(INITIAL_FORM);
-      } else {
-        setSubmitState('error');
-        setSubmitResult(data.message || 'Unable to send message right now. Please try email instead.');
-      }
-    } catch {
+    if (dbRes.status === 'fulfilled') {
+      savedToDb = true;
+    }
+    if (web3Res?.status === 'fulfilled' && web3Res.value?.success) {
+      sentViaWeb3 = true;
+    }
+
+    if (savedToDb || sentViaWeb3) {
+      setSubmitState('success');
+      setSubmitResult(
+        savedToDb && sentViaWeb3
+          ? 'Message saved to database & sent to inbox! Thank you for reaching out.'
+          : savedToDb
+            ? 'Message saved to database! Thank you for reaching out.'
+            : 'Message sent successfully! Thank you for reaching out.'
+      );
+      setForm(INITIAL_FORM);
+    } else {
       setSubmitState('error');
-      setSubmitResult('Network error while sending. You can use the email fallback below.');
+      setSubmitResult('Unable to send message right now. You can use the email fallback below.');
     }
   };
 
@@ -160,14 +190,14 @@ export default function Contact() {
                 </div>
                 <div className="contact-channel__body">
                   <span className="contact-channel__label">Email</span>
-                  <a href={`mailto:${PORTFOLIO_DATA.email}`} className="contact-channel__value">
-                    {PORTFOLIO_DATA.email}
+                  <a href={`mailto:${portfolio.email}`} className="contact-channel__value">
+                    {portfolio.email}
                   </a>
                 </div>
                 <button
                   type="button"
                   className="contact-channel__copy"
-                  onClick={() => handleCopy('email', PORTFOLIO_DATA.email)}
+                  onClick={() => handleCopy('email', portfolio.email)}
                   aria-label="Copy email address"
                   title="Copy email"
                 >
@@ -182,16 +212,16 @@ export default function Contact() {
                 <div className="contact-channel__body">
                   <span className="contact-channel__label">Phone</span>
                   <a
-                    href={`tel:${PORTFOLIO_DATA.phone.replace(/\s+/g, '')}`}
+                    href={`tel:${portfolio.phone.replace(/\s+/g, '')}`}
                     className="contact-channel__value"
                   >
-                    {PORTFOLIO_DATA.phone}
+                    {portfolio.phone}
                   </a>
                 </div>
                 <button
                   type="button"
                   className="contact-channel__copy"
-                  onClick={() => handleCopy('phone', PORTFOLIO_DATA.phone)}
+                  onClick={() => handleCopy('phone', portfolio.phone)}
                   aria-label="Copy phone number"
                   title="Copy phone"
                 >
@@ -205,14 +235,14 @@ export default function Contact() {
                 </div>
                 <div className="contact-channel__body">
                   <span className="contact-channel__label">Location</span>
-                  <span className="contact-channel__value">{PORTFOLIO_DATA.location}</span>
+                  <span className="contact-channel__value">{portfolio.location}</span>
                 </div>
               </div>
             </div>
 
             <div className="contact__cta-row">
               <motion.a
-                href={`mailto:${PORTFOLIO_DATA.email}`}
+                href={`mailto:${portfolio.email}`}
                 className="btn btn--accent"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -222,7 +252,7 @@ export default function Contact() {
               </motion.a>
 
               <motion.a
-                href={PORTFOLIO_DATA.socials.linkedin.url}
+                href={portfolio.socials.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn--outline"
@@ -230,12 +260,12 @@ export default function Contact() {
                 whileTap={{ scale: 0.98 }}
               >
                 <Linkedin size={16} aria-hidden="true" />
-                <span>LinkedIn: {PORTFOLIO_DATA.socials.linkedin.handle}</span>
+                <span>LinkedIn: {portfolio.socials.linkedin.handle}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </motion.a>
 
               <motion.a
-                href={PORTFOLIO_DATA.socials.github.url}
+                href={portfolio.socials.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn--outline"
@@ -243,7 +273,7 @@ export default function Contact() {
                 whileTap={{ scale: 0.98 }}
               >
                 <Github size={16} aria-hidden="true" />
-                <span>GitHub: {PORTFOLIO_DATA.socials.github.handle}</span>
+                <span>GitHub: {portfolio.socials.github.handle}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </motion.a>
             </div>

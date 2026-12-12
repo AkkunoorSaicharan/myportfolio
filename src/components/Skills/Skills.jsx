@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import CornerAccents from '../CornerAccents/CornerAccents';
 import './Skills.css';
 
 export default function Skills() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
   const [hoveredSkill, setHoveredSkill] = useState(null);
 
@@ -35,11 +36,13 @@ export default function Skills() {
           <div className="skills__primary">
             <div className="skills__group-header">
               <span className="skills__group-label">Languages &amp; Frameworks</span>
-              <span className="skills__group-count">04 Core</span>
+              <span className="skills__group-count">
+                {String(portfolio.skills.coreProficiencies.length).padStart(2, '0')} Core
+              </span>
             </div>
 
             <div className="skills__list">
-              {PORTFOLIO_DATA.skills.coreProficiencies.map((skill, idx) => {
+              {portfolio.skills.coreProficiencies.map((skill, idx) => {
                 const isHovered = hoveredSkill === skill.name;
                 return (
                   <motion.article
@@ -107,11 +110,13 @@ export default function Skills() {
           <div className="skills__secondary">
             <div className="skills__group-header">
               <span className="skills__group-label">Capabilities &amp; Workflow Tools</span>
-              <span className="skills__group-count">06 Items</span>
+              <span className="skills__group-count">
+                {String(portfolio.skills.capabilitiesAndTools.length).padStart(2, '0')} Items
+              </span>
             </div>
 
             <div className="skills__tools-grid">
-              {PORTFOLIO_DATA.skills.capabilitiesAndTools.map((tool, idx) => (
+              {portfolio.skills.capabilitiesAndTools.map((tool, idx) => (
                 <motion.div
                   key={tool.name}
                   className="tool-tile"

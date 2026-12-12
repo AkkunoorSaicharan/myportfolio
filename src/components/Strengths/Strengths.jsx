@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { usePortfolio } from '../../context/PortfolioContext';
 import './Strengths.css';
 
 export default function Strengths() {
+  const { portfolio } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
   const [activeId, setActiveId] = useState('01');
 
@@ -26,7 +27,7 @@ export default function Strengths() {
         </motion.div>
 
         <div className="strengths-list">
-          {PORTFOLIO_DATA.strengths.map((item, idx) => {
+          {portfolio.strengths.map((item, idx) => {
             const isOpen = activeId === item.id;
             return (
               <motion.div

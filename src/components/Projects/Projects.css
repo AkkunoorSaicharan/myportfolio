@@ -1,3 +1,9 @@
+.projects__stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
 .project-showcase {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -161,6 +167,56 @@
 .browser-mockup__reset:hover {
   background-color: #171717;
   color: #f5f3ee;
+}
+
+.browser-mockup__badge-pill {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.generic-preview {
+  padding: 2.25rem 1.75rem;
+  background-color: #f5f3ee;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.generic-preview__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.generic-preview__title {
+  font-size: 1.6rem;
+  color: #171717;
+}
+
+.generic-preview__subtitle {
+  color: #555555;
+  font-size: 0.96rem;
+}
+
+.generic-preview__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.generic-preview__tag {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  background-color: #ffffff;
+  color: #171717;
 }
 
 /* Tracker App UI Inside Mockup */
@@ -527,7 +583,13 @@
 }
 
 @media (max-width: 1020px) {
-  .project-showcase {
+  .projects__stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.project-showcase {
     grid-template-columns: 1fr;
   }
 }
