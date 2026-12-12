@@ -1,23 +1,36 @@
 import mongoose from 'mongoose';
 
 let lastConnectionError = null;
+let connectionPromise = null;
 
 export async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return true;
+  }
+
+  if (connectionPromise) {
+    return connectionPromise;
+  }
+
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/saicharan_portfolio';
 
-  try {
-    await mongoose.connect(uri, {
+  connectionPromise = mongoose
+    .connect(uri, {
       serverSelectionTimeoutMS: 5000,
+    })
+    .then(() => {
+      lastConnectionError = null;
+      console.log(`[MongoDB] Connected to ${mongoose.connection.name}`);
+      return true;
+    })
+    .catch((err) => {
+      lastConnectionError = err.message;
+      connectionPromise = null;
+      console.warn(`[MongoDB] Connection unavailable: ${err.message}`);
+      return false;
     });
-    lastConnectionError = null;
-    console.log(`[MongoDB] Connected to ${mongoose.connection.name}`);
-    return true;
-  } catch (err) {
-    lastConnectionError = err.message;
-    console.warn(`[MongoDB] Connection unavailable: ${err.message}`);
-    console.warn('[MongoDB] Server will continue running; configure MONGODB_URI in .env to connect.');
-    return false;
-  }
+
+  return connectionPromise;
 }
 
 export function isDbConnected() {
