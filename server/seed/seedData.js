@@ -161,8 +161,16 @@ export async function ensureSeeded() {
         email: adminEmail,
         name: 'Akkunoor Saicharan',
         passwordHash,
+        passwordChangedManually: false,
       });
       console.log(`[Seed] Default admin account initialized for ${adminEmail}.`);
+    } else if (!existingAdmin.passwordChangedManually) {
+      const matchesEnv = await bcrypt.compare(adminPassword, existingAdmin.passwordHash);
+      if (!matchesEnv) {
+        existingAdmin.passwordHash = await bcrypt.hash(adminPassword, 10);
+        await existingAdmin.save();
+        console.log(`[Seed] Synced admin password from environment for ${adminEmail}.`);
+      }
     }
   } else {
     console.warn('[Seed] ADMIN_EMAIL or ADMIN_PASSWORD not set in .env; skipping default admin creation.');

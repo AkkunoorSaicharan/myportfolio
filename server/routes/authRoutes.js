@@ -87,6 +87,7 @@ router.put('/password', requireAdmin, async (req, res, next) => {
     }
 
     admin.passwordHash = await bcrypt.hash(newPassword, 10);
+    admin.passwordChangedManually = true;
     await admin.save();
 
     return res.json({ message: 'Password updated successfully.' });
